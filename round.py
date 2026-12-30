@@ -26,4 +26,16 @@ for spot in spots:
         shot = {"spot": spot, "made": made, "miss_distance": miss_distance, "miss_direction": miss_direction}
         shots.append(shot)
 
-print(shots)
+total_made = 0
+for shot in shots:
+    if shot["made"]:
+        total_made = total_made + 1
+
+print(f"\nScore: {total_made}/{len(shots)}")
+
+for spot in spots:
+    spot_made = 0
+    for shot in shots:
+        if shot["made"] and shot["spot"] == spot:
+            spot_made = spot_made + 1
+    print(f"{spot}: {spot_made}/{SHOTS_PER_SPOT}")
